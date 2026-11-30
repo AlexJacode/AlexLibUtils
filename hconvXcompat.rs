@@ -16,9 +16,9 @@ impl std::process::Termination for acResult {
 */ 
 
 
-fn convH(inS: String) -> std::io::Result<(u8, String)> { 
+fn convH(inS: &str) -> std::io::Result<(u8, String)> { 
     let mut pres: String = String::new(); 
-    for chr in inS.chars() { // .chars() For Iterating Over String 
+    for chr in inS.bytes() { // .bytes() For Iterating Over String 
         pres += format!("{:#X} ", chr as u8).as_str(); 
         print!("{:#X} ", chr as u8); 
     } 
@@ -37,7 +37,7 @@ fn main() -> std::io::Result<()> {
         std::io::stdout().flush()?; // Ensure stdout Gets Printed First 
         std::io::stdin().read_line(&mut inStr)?; 
         // let Ok((rc, _rs)) = convH(inStr.trim().to_string()) else { return Err(std::io::Error::other("Failure To Process String From Stdin Into Hex. ")); }; 
-        let (rc, _rs) = convH(inStr.trim().to_string())?; 
+        let (rc, _rs) = convH(inStr.trim())?; 
         if rc != 0 { 
             return Err(std::io::Error::new(std::io::ErrorKind::Other, "Encountered Problems While Processing String From Stdin. \n")); 
         } 
@@ -53,7 +53,7 @@ fn main() -> std::io::Result<()> {
     let file = fs::File::open(inFile.trim())?; // Trim To Remove Trailing Chars 
     let mut code: u8 = 0; 
     for line in std::io::BufReader::new(file).lines() { 
-        let lin = line?; 
+        let lin: &str = &line?; 
         code += convH(lin)?.0; // Old: "as i64" 
         // ((code, _)) = convH(lin)?; 
     } 
