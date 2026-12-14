@@ -7,7 +7,7 @@ use std::io::{Write, BufRead};
 fn main() -> std::io::Result<()> {
     let args: Vec<String> = env::args().collect();
     if args.len() == 2 && args[1] == "--help" { 
-        println!("INJECTOR \n\nUsage: rinject [File] [Line Number] [Content] \n"); 
+        println!("injector \n\nUsage: rinject [File] [Line Number] [Content] \n"); 
         return Ok(()) 
     } 
     else if args.len() < 4 { 
